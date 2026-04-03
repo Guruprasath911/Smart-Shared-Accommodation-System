@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockSplit - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+
+<body class="d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+
+    <div class="auth-container">
+        <div class="app-title">BlockSplit</div>
+        <p class="app-subtitle">Manage shared accommodation expenses easily</p>
+
+        <!-- Alert messages -->
+        <div id="alertContainer"></div>
+
+        <!-- Login Form -->
+        <form action="login" method="post">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="Enter username"
+                    required autofocus>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Enter password"
+                    required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-3 mt-2">Login</button>
+        </form>
+
+        <div class="text-center mt-4">
+            <small class="text-readable">Don't have an account?</small>
+            <button class="btn btn-outline-light w-100 mt-2 py-2" data-bs-toggle="modal"
+                data-bs-target="#registerModal">
+                Create New Account
+            </button>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="registerModalLabel">Create New Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="register" method="post">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="regUsername" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="regUsername" name="username"
+                                placeholder="Choose a username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="regPassword" name="password"
+                                placeholder="Choose a password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="role" class="form-label">Role</label>
+                            <select class="form-select" id="role" name="role" required>
+                                <option value="Member">Member</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="roomCode" class="form-label">Room Invite Code</label>
+                            <input type="text" class="form-control" id="roomCode" name="roomCode"
+                                placeholder="e.g. ROOM123" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const alertContainer = document.getElementById('alertContainer');
+
+            if (urlParams.has('error')) {
+                let msg = "An error occurred. Please try again.";
+                let type = "danger";
+
+                switch (urlParams.get('error')) {
+                    case 'invalid':
+                        msg = "Invalid username or password.";
+                        break;
+                    case 'invalid_code':
+                        msg = "Invalid Room Invite Code.";
+                        type = "warning";
+                        break;
+                    case 'duplicate_user':
+                        msg = "Username already exists.";
+                        type = "warning";
+                        break;
+                    case 'db_error':
+                        msg = "Database/server error. Try again later.";
+                        break;
+                    default:
+                        msg = "Unknown error.";
+                }
+
+                alertContainer.innerHTML = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        ${msg}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>`;
+            }
+
+            if (urlParams.has('success')) {
+                alertContainer.innerHTML = `
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        Registration successful! You can now login.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>`;
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

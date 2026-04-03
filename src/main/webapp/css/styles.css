@@ -1,0 +1,514 @@
+/* ============================================
+   Smart Shared Expense Manager - Design System
+   ============================================ */
+
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Global Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: #e8e8f0;
+    background: linear-gradient(-45deg, #0f0c29, #1a113f, #2a1b5e, #1a113f);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ============================================
+   Floating Pill Navigation (ALL pages)
+   ============================================ */
+.floating-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: rgba(20, 18, 50, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 50px;
+    border: 1px solid rgba(120, 130, 255, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    padding: 0.5rem 2rem;
+    max-width: 92%;
+    transition: all 0.4s ease;
+}
+
+.floating-nav:hover {
+    box-shadow: 0 12px 40px rgba(100, 120, 255, 0.2);
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.floating-nav .navbar-brand {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 1.25rem;
+    letter-spacing: -0.3px;
+}
+
+.floating-nav .nav-link {
+    color: #c0c4e0;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.45rem 1.1rem !important;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.floating-nav .nav-link:hover {
+    background: rgba(120, 130, 255, 0.15);
+    color: #ffffff;
+}
+
+.floating-nav .nav-link.active {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ============================================
+   Page Layout
+   ============================================ */
+.page-content {
+    padding-top: 110px;
+    padding-bottom: 3rem;
+}
+
+/* ============================================
+   Auth Container (Login Page)
+   ============================================ */
+.auth-container {
+    width: 100%;
+    max-width: 460px;
+    padding: 2.5rem;
+    background: rgba(20, 18, 50, 0.8);
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+    border: 1px solid rgba(120, 130, 255, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.auth-container .app-title {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 0.3rem;
+}
+
+.auth-container .app-subtitle {
+    color: #a0a4c0;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* ============================================
+   Headings
+   ============================================ */
+h1 {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+h2 {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+h3 {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+h5 {
+    color: #b0b4d0;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   Cards
+   ============================================ */
+.card {
+    background: rgba(20, 18, 50, 0.75);
+    border: 1px solid rgba(120, 130, 255, 0.12);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #e8e8f0;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(100, 120, 255, 0.15);
+}
+
+.card p,
+.card li,
+.card span,
+.card div {
+    color: #d0d4e8;
+}
+
+/* Stat Cards (Dashboard) */
+.stat-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.stat-card .stat-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card .stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    color: #a0a4c0;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 0.3rem;
+}
+
+.stat-card.accent-blue {
+    border-top: 3px solid #6366f1;
+}
+
+.stat-card.accent-amber {
+    border-top: 3px solid #f59e0b;
+}
+
+.stat-card.accent-green {
+    border-top: 3px solid #10b981;
+}
+
+/* ============================================
+   Forms - HIGH CONTRAST & READABLE
+   ============================================ */
+.form-label {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
+
+.form-control,
+.form-select {
+    background-color: #1a1840 !important;
+    border: 1.5px solid #4a4e8a !important;
+    color: #ffffff !important;
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+    background-color: #201e4a !important;
+    color: #ffffff !important;
+}
+
+.form-control::placeholder {
+    color: #7a7ea0 !important;
+    font-weight: 400;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+/* Select dropdown arrow for dark theme */
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23aaaacc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn-primary {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    background: linear-gradient(135deg, #5558e6, #7c4fe0);
+}
+
+.btn-outline-light {
+    border: 1.5px solid #6366f1;
+    color: #c0c4e0;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-outline-light:hover {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: #8b5cf6;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background: #2a2d50;
+    border: 1px solid #4a4e8a;
+    color: #c0c4e0;
+}
+
+/* ============================================
+   Tables
+   ============================================ */
+.table-styled {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #e8e8f0;
+}
+
+.table-styled thead th {
+    background: rgba(99, 102, 241, 0.15);
+    color: #c0c4ff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.8rem 1rem;
+    border-bottom: 2px solid rgba(99, 102, 241, 0.3);
+}
+
+.table-styled tbody td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: #d0d4e8;
+    font-size: 0.9rem;
+}
+
+.table-styled tbody tr:hover {
+    background: rgba(99, 102, 241, 0.08);
+}
+
+/* ============================================
+   Alerts
+   ============================================ */
+.alert {
+    border-radius: 10px;
+    font-weight: 500;
+    border: none;
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.alert-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ============================================
+   Modal (Register)
+   ============================================ */
+.modal-content {
+    background: #141232 !important;
+    border: 1px solid rgba(120, 130, 255, 0.2) !important;
+    border-radius: 16px !important;
+    color: #e8e8f0;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(120, 130, 255, 0.15) !important;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(120, 130, 255, 0.15) !important;
+}
+
+.modal-title {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ============================================
+   Accordion (Help Page)
+   ============================================ */
+.accordion-item {
+    background: transparent !important;
+    border: none !important;
+}
+
+.accordion-button {
+    background: rgba(30, 28, 60, 0.6) !important;
+    color: #e0e0f0 !important;
+    border: 1px solid rgba(120, 130, 255, 0.1) !important;
+    border-radius: 10px !important;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+.accordion-button:not(.collapsed) {
+    background: rgba(99, 102, 241, 0.15) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.accordion-button::after {
+    filter: invert(1);
+}
+
+.accordion-body {
+    color: #c0c4e0;
+    background: rgba(20, 18, 50, 0.4);
+    border-radius: 0 0 10px 10px;
+}
+
+/* ============================================
+   Settlement Suggestions
+   ============================================ */
+.suggestions-text {
+    white-space: pre-line;
+    color: #d0d4e8;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* ============================================
+   Chart Container
+   ============================================ */
+.chart-container {
+    position: relative;
+    max-height: 380px;
+    margin: auto;
+}
+
+/* ============================================
+   List Groups (Settlement)
+   ============================================ */
+.list-group-item {
+    background: rgba(20, 18, 50, 0.6) !important;
+    border: 1px solid rgba(120, 130, 255, 0.15) !important;
+    color: #e0e0f0 !important;
+    margin-bottom: 0.25rem;
+    border-radius: 8px !important;
+}
+
+.list-group-item:hover {
+    background: rgba(20, 18, 50, 0.75) !important;
+    color: #ffffff !important;
+}
+
+.list-group-item:first-child {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.list-group-item:last-child {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.text-accent {
+    color: #8b8ff5 !important;
+}
+
+.text-amber {
+    color: #f59e0b !important;
+}
+
+.text-emerald {
+    color: #10b981 !important;
+}
+
+.text-readable {
+    color: #d0d4e8 !important;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 768px) {
+    .floating-nav {
+        padding: 0.4rem 1rem;
+        top: 10px;
+        border-radius: 20px;
+    }
+
+    .page-content {
+        padding-top: 90px;
+    }
+
+    .auth-container {
+        margin: 1rem;
+        padding: 2rem 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+}
